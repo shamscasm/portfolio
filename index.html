@@ -9,6 +9,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap">
     <script src="scripts.js" defer></script>
+
+    <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+  integrity="sha384-xN6hdT6P5j3d9L+Y+KF/bj7bCRL/ownj+JA7h8h6QOZ1Qe9kD5NkHX2zDZc3slxg"
+  crossorigin="anonymous"
+/>
+
 </head>
 
 <body>
@@ -18,6 +26,8 @@
             <a href="index.html" class="brand">
                 <img src="shams_logo.jpg" alt="Shams' Logo" class="logo">
             </a>
+
+            
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
@@ -35,21 +45,34 @@
         <div class="container hero-content">
             <div class="hero-text">
                 <h1 class="animated-text">Welcome to My Portfolio</h1>
-                <p class="animated-paragraph">Hi, I'm Shams Khan. I specialize in digital technologies and marketing. Explore my work and get to know me better.</p>
+                <p class="animated-paragraph">   Hi, I’m Shams Khan—Research Assistant I and Software Developer specializing in AI Operations, LLM Agent Development, and digital health research. Explore my AI-driven solutions, software projects, and consulting services.
                 <div class="container1">
                     <h2>What I Do 😎</h2>
                     <p>I provide a range of services to help businesses succeed in the digital age, including:</p>
                     <ul>
-                        <li>Web Development: Building responsive and modern websites</li>
-                        <li>Digital Marketing: Crafting strategies to increase online presence</li>
-                        <li>AI Solutions: Implementing AI to enhance business operations</li>
-                        <li>Consulting: Offering expert advice on technology and marketing</li>
+                        <li><strong>AI Ops & MLOps:</strong> Building scalable AI pipelines and autonomous agents (LangChain, Kubernetes, Docker).</li>
+                        <li><strong>Research & Development:</strong> Leading cutting-edge AI/ML research in digital health frameworks and next-gen applications.</li>
+                        <li><strong>Software Development:</strong> Crafting full-stack solutions with Django, FastAPI, MongoDB, PostgreSQL, and modern front-end.</li>
+                        <li><strong>Consulting:</strong> Providing expert guidance on AI integration, MLOps strategies, and digital transformation initiatives.</li>
                     </ul>
                 </div>
-                <div class="button-group">
-                    <a href="contact.html" class="btn fancy-btn">Get in Touch</a>
-                    <a href="projects.html" class="btn fancy-btn">Check Out My Projects</a>
-                </div>
+                <style>
+                    .btn-primary {
+                      background-color: #0066ff;
+                      border-color: #0066ff;
+                    }
+                    .btn-primary:hover,
+                    .btn-primary:focus {
+                      background-color: #0055dd;
+                      border-color: #0055dd;
+                    }
+                  </style>
+                  
+                  <!-- Button group using Bootstrap -->
+                  <div class="d-flex gap-2">
+                    <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+                    <a href="projects.html" class="btn btn-primary">My Projects</a>
+                  </div>
             </div>
             <div class="hero-image"><!-- This fulfills requirement 5.1 (b) -->
                 <img src="shams_pic_1.jpeg" alt="Shams Khan" class="animated-image">
@@ -65,7 +88,7 @@
                 <li><a href="https://github.com/shamscasm" target="_blank"><i class="material-icons">code</i> GitHub</a></li>
                 <li><a href="https://scholar.google.com/citations?user=NQxQfMgAAAAJ&hl=en" target="_blank"><i class="material-icons">school</i> Google Scholar</a></li>
                 <li><a href="https://www.linkedin.com/in/shamscasm/" target="_blank"><i class="material-icons">work</i> LinkedIn</a></li>
-                <li><a href="cross_reference.html">Cross Reference</a></li>
+             
                 <!-- Add more social links as needed -->
             </ul>
             <!-- This fulfills requirement 5.1 (g) -->
