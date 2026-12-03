@@ -1,100 +1,510 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shams' Portfolio - Home</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap">
-    <script src="scripts.js" defer></script>
-
-    <link
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-  rel="stylesheet"
-  integrity="sha384-xN6hdT6P5j3d9L+Y+KF/bj7bCRL/ownj+JA7h8h6QOZ1Qe9kD5NkHX2zDZc3slxg"
-  crossorigin="anonymous"
-/>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shams Khan | AI systems exposed to reality</title>
+  <meta name="description" content="Shams Khan builds production AI systems: agent harnesses, real-time voice AI, clinical data pipelines, retrieval systems and applied research with measurable evidence.">
+  <link rel="canonical" href="https://shamscasm.com/">
+  <meta property="og:title" content="Shams Khan | AI systems exposed to reality">
+  <meta property="og:description" content="Founder, applied AI engineer and researcher building systems that survive production.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shamscasm.com/">
+  <meta property="og:image" content="https://shamscasm.com/assets/og-shams-khan.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080503">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="scripts.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shams Khan",
+    "url": "https://shamscasm.com/",
+    "email": "mailto:shamskhanjla@gmail.com",
+    "jobTitle": "Applied AI Engineer, Founder and Researcher",
+    "address": { "@type": "PostalAddress", "addressLocality": "Kamloops", "addressRegion": "BC", "addressCountry": "CA" },
+    "sameAs": [
+      "https://www.linkedin.com/in/shamscasm/",
+      "https://github.com/shamscasm",
+      "https://scholar.google.com/citations?user=NQxQfMgAAAAJ&hl=en"
+    ],
+    "worksFor": { "@type": "Organization", "name": "VibeSet Technologies Inc.", "url": "https://vibeset.ca" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Thompson Rivers University" }
+  }
+  </script>
 </head>
-
 <body>
-    <!-- This fulfills requirement 5.1 (f) -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="brand">
-                <img src="shams_logo.jpg" alt="Shams' Logo" class="logo">
-            </a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="chemical-field" aria-hidden="true"></canvas>
+  <div class="lamp-cursor" aria-hidden="true"><span></span></div>
 
-            
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="lectures.html">Lectures</a></li>
-                <li><a href="blog.html">Blog</a></li>
-
-            </ul>
-        </div>
+  <header class="site-rail" aria-label="Primary navigation">
+    <a class="mark" href="#top" aria-label="Shams Khan home">
+      <span>SK</span>
+      <small>evidence room</small>
+    </a>
+    <nav class="rail-nav" aria-label="Site sections">
+      <a href="#work" data-nav>Work</a>
+      <a href="#expertise" data-nav>Expertise</a>
+      <a href="#method" data-nav>Method</a>
+      <a href="#proof" data-nav>Proof</a>
+      <a href="#about" data-nav>About</a>
+      <a href="#contact" data-nav>Contact</a>
     </nav>
-
-    <div class="hero">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <h1 class="animated-text">Welcome to My Portfolio</h1>
-                <p class="animated-paragraph">   Hi, I’m Shams Khan—Research Assistant I and Software Developer specializing in AI Operations, LLM Agent Development, and digital health research. Explore my AI-driven solutions, software projects, and consulting services.
-                <div class="container1">
-                    <h2>What I Do 😎</h2>
-                    <p>I provide a range of services to help businesses succeed in the digital age, including:</p>
-                    <ul>
-                        <li><strong>AI Ops & MLOps:</strong> Building scalable AI pipelines and autonomous agents (LangChain, Kubernetes, Docker).</li>
-                        <li><strong>Research & Development:</strong> Leading cutting-edge AI/ML research in digital health frameworks and next-gen applications.</li>
-                        <li><strong>Software Development:</strong> Crafting full-stack solutions with Django, FastAPI, MongoDB, PostgreSQL, and modern front-end.</li>
-                        <li><strong>Consulting:</strong> Providing expert guidance on AI integration, MLOps strategies, and digital transformation initiatives.</li>
-                    </ul>
-                </div>
-                <style>
-                    .btn-primary {
-                      background-color: #0066ff;
-                      border-color: #0066ff;
-                    }
-                    .btn-primary:hover,
-                    .btn-primary:focus {
-                      background-color: #0055dd;
-                      border-color: #0055dd;
-                    }
-                  </style>
-                  
-                  <!-- Button group using Bootstrap -->
-                  <div class="d-flex gap-2">
-                    <a href="contact.html" class="btn btn-primary">Get in Touch</a>
-                    <a href="projects.html" class="btn btn-primary">My Projects</a>
-                  </div>
-            </div>
-            <div class="hero-image"><!-- This fulfills requirement 5.1 (b) -->
-                <img src="shams_pic_1.jpeg" alt="Shams Khan" class="animated-image">
-            </div>
-        </div>
+    <div class="rail-bottom">
+      <a class="rail-mail" href="mailto:shamskhanjla@gmail.com">Email</a>
+      <div class="rail-meter" aria-hidden="true"><span></span></div>
     </div>
-    
-            
-          
-    <footer>
-        <div class="container">
-            <ul class="social-links">
-                <li><a href="https://github.com/shamscasm" target="_blank"><i class="material-icons">code</i> GitHub</a></li>
-                <li><a href="https://scholar.google.com/citations?user=NQxQfMgAAAAJ&hl=en" target="_blank"><i class="material-icons">school</i> Google Scholar</a></li>
-                <li><a href="https://www.linkedin.com/in/shamscasm/" target="_blank"><i class="material-icons">work</i> LinkedIn</a></li>
-             
-                <!-- Add more social links as needed -->
-            </ul>
-            <!-- This fulfills requirement 5.1 (g) -->
-            <p id="last-updated" style="margin-top: 10px; font-size: 12px; text-align: center;"></p>
-        </div>
-    </footer>
-</body>
+  </header>
 
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy" data-reveal>
+          <h1 id="hero-title">
+            <span>AI systems,</span>
+            <span>exposed to</span>
+            <span>reality.</span>
+          </h1>
+          <p class="identity-line">Shams Khan <span>/</span> co-founder at VibeSet, applied AI engineer and researcher</p>
+          <p class="hero-lede">I design, ship and operate AI that has to survive real users: agent harnesses, real-time voice pipelines, retrieval memory, clinical interoperability and research systems with evidence attached.</p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button button-primary" href="#work">See selected systems</a>
+            <a class="button button-secondary" href="mailto:shamskhanjla@gmail.com">Email Shams</a>
+          </div>
+          <dl class="hero-readout" aria-label="Selected operating evidence">
+            <div><dt>RHMS</dt><dd>480 ms median under 500 streams</dd></div>
+            <div><dt>DealJin</dt><dd>sub-950 ms voice loop, internal tests</dd></div>
+            <div><dt>LynxUp</dt><dd>22 paid pilot users</dd></div>
+          </dl>
+        </div>
+
+        <figure class="portrait-print print-tilt" data-reveal style="--delay: 120ms;">
+          <div class="print-meta"><span>EXPOSURE 01</span><span>SUBJECT / OPERATOR</span></div>
+          <div class="portrait-window">
+            <img src="assets/optimized/shams-portrait.webp" alt="Portrait of Shams Khan" width="900" height="1028" fetchpriority="high">
+            <span class="developer-sheen" aria-hidden="true"></span>
+          </div>
+          <figcaption>
+            <span>Shams Khan</span>
+            <span>Kamloops, BC / builds for elsewhere</span>
+          </figcaption>
+          <p class="grease-note">evidence over adjectives</p>
+        </figure>
+      </div>
+
+      <div class="exposure-strip" aria-label="Proof strip">
+        <div class="strip-track">
+          <span>480 ms median latency</span>
+          <span>500 concurrent 1 Hz streams</span>
+          <span>545 streams per second peak</span>
+          <span>22 paid pilot users</span>
+          <span>95 validation interviews</span>
+          <span>sub-950 ms voice response, internal</span>
+          <span>#1 Fazier Product of the Day</span>
+          <span>$12,500 Wolves Den prize</span>
+          <span>three best paper awards</span>
+          <span aria-hidden="true">480 ms median latency</span>
+          <span aria-hidden="true">500 concurrent 1 Hz streams</span>
+          <span aria-hidden="true">545 streams per second peak</span>
+          <span aria-hidden="true">22 paid pilot users</span>
+          <span aria-hidden="true">95 validation interviews</span>
+          <span aria-hidden="true">sub-950 ms voice response, internal</span>
+          <span aria-hidden="true">#1 Fazier Product of the Day</span>
+          <span aria-hidden="true">$12,500 Wolves Den prize</span>
+          <span aria-hidden="true">three best paper awards</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="work-title">Work that survives contact with users.</h2>
+        <p>Selected systems across company building, applied research and production engineering. Each print carries the operating evidence, not just the pitch.</p>
+      </div>
+
+      <article class="case case-feature" data-reveal>
+        <div class="case-visual">
+          <figure class="work-print print-tilt">
+            <img src="assets/optimized/lynxup-dashboard.webp" alt="LynxUp lead engine product interface" width="1400" height="885" loading="lazy">
+            <figcaption>LIVE PRODUCT SURFACE / LEAD ENGINE</figcaption>
+          </figure>
+        </div>
+        <div class="case-copy">
+                    <h3>LynxUp</h3>
+          <p class="case-meta">AI MARKETING OS / VIBESET LABS / 2025 TO NOW</p>
+          <p class="case-deck">A marketing operating system that learns a brand, creates campaigns, publishes across channels and feeds results back into the next round.</p>
+          <ul class="evidence-list">
+            <li><strong>22 paid pilot users</strong> with onboarding, training and live campaign delivery.</li>
+            <li><strong>95 validation interviews</strong> through Lab2Market, with Mitacs and Validate and Launch support.</li>
+            <li><strong>Brand Brain</strong> retrieval memory using embedded brand documents in pgvector with grounding checks and traceable context.</li>
+          </ul>
+          <details class="session-notes">
+            <summary>Open session notes</summary>
+            <div>
+              <p>Built the autonomous campaign harness, failure classification and recovery patterns, fine-tuned generation path, evaluation rubrics, regression gates, cost and latency monitoring, and the release discipline used by the team.</p>
+              <p class="stack-line">Python / FastAPI / PostgreSQL pgvector / LangChain / Qwen 2.5 / Docker / Kubernetes / Prometheus / Grafana</p>
+            </div>
+          </details>
+          <div class="case-actions">
+            <a href="https://lynxup.ai" target="_blank" rel="noopener">Visit LynxUp</a>
+            <a href="https://vibeset.ca/labs" target="_blank" rel="noopener">VibeSet Labs</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case case-reverse" data-reveal>
+        <div class="case-visual">
+          <figure class="work-print print-tilt">
+            <img src="assets/optimized/dealjin-how-it-works.webp" alt="DealJin negotiation workflow visual" width="1400" height="781" loading="lazy">
+            <figcaption>REAL-TIME VOICE NEGOTIATION / CALL FLOW</figcaption>
+          </figure>
+        </div>
+        <div class="case-copy">
+                    <h3>DealJin</h3>
+          <p class="case-meta">REAL-TIME VOICE AI / CONSUMER PRODUCT / 2025 TO 2026</p>
+          <p class="case-deck">A voice AI that places real phone calls and negotiates for the user while the user can steer the conversation live.</p>
+          <ul class="evidence-list">
+            <li><strong>#1 Product of the Day on Fazier</strong> and top 6 percent on Product Hunt.</li>
+            <li><strong>Sub-950 ms conversational response time</strong> in internal tests.</li>
+            <li><strong>Custom orchestration</strong> across speech recognition, LLM reasoning, speech synthesis and SIP telephony.</li>
+          </ul>
+          <details class="session-notes">
+            <summary>Open session notes</summary>
+            <div>
+              <p>Designed negotiation personas, live call monitoring, transcripts, post-call summaries, outcome evaluation and rapid product iteration. The system bridged research-grade conversational AI with production telephony.</p>
+              <p class="stack-line">React / Vite / Supabase / GPT-4o / Speechmatics / Cartesia / Twilio / Telnyx SIP</p>
+            </div>
+          </details>
+          <div class="case-actions">
+            <a href="https://dealjin.com" target="_blank" rel="noopener">Visit DealJin</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case-visual">
+          <figure class="work-print schematic-print print-tilt">
+            <svg class="rhms-diagram" viewBox="0 0 680 460" role="img" aria-labelledby="rhms-svg-title rhms-svg-desc">
+              <title id="rhms-svg-title">RHMS data pipeline diagram</title>
+              <desc id="rhms-svg-desc">A waveform moving through MQTT, FHIR, HL7 and clinical audit stages.</desc>
+              <defs>
+                <pattern id="small-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.22"/>
+                </pattern>
+              </defs>
+              <rect width="680" height="460" fill="url(#small-grid)" opacity="0.7"/>
+              <path class="wave" d="M20 144 C55 144 55 96 88 96 C122 96 118 182 151 182 C184 182 181 118 214 118 C248 118 244 160 278 160 C312 160 315 76 348 76 C382 76 382 190 416 190 C450 190 447 128 480 128 C514 128 514 154 548 154 C582 154 586 106 660 106" fill="none"/>
+              <g class="pipeline">
+                <rect x="42" y="270" width="116" height="76" rx="2"/>
+                <rect x="204" y="270" width="116" height="76" rx="2"/>
+                <rect x="366" y="270" width="116" height="76" rx="2"/>
+                <rect x="528" y="270" width="116" height="76" rx="2"/>
+                <path d="M158 308 H204 M320 308 H366 M482 308 H528"/>
+                <text x="100" y="302">MQTT</text>
+                <text x="100" y="326">1 Hz vitals</text>
+                <text x="262" y="302">FHIR R4</text>
+                <text x="262" y="326">validated</text>
+                <text x="424" y="302">HL7 v2</text>
+                <text x="424" y="326">ORU R01</text>
+                <text x="586" y="302">AUDIT</text>
+                <text x="586" y="326">immutable</text>
+              </g>
+              <g class="readouts">
+                <text x="42" y="52">480 ms median</text>
+                <text x="238" y="52">P95 under 600 ms</text>
+                <text x="466" y="52">545 streams/s peak</text>
+              </g>
+            </svg>
+            <figcaption>CLINICAL INTEROPERABILITY / RHMS PIPELINE</figcaption>
+          </figure>
+        </div>
+        <div class="case-copy">
+                    <h3>RHMS</h3>
+          <p class="case-meta">DIGITAL HEALTH RESEARCH / FIRST AUTHOR / 2022 TO 2025</p>
+          <p class="case-deck">A remote health monitoring framework that converts raw device streams into validated FHIR and HL7 output for clinical systems.</p>
+          <ul class="evidence-list">
+            <li><strong>480 ms median latency</strong> and P95 under 600 ms under 500 concurrent 1 Hz streams.</li>
+            <li><strong>CatBoost stroke model</strong> reported at AUC 0.98 with sub-150 ms inference in the research release bar.</li>
+            <li><strong>Zero-code device onboarding</strong> through YAML mapping, schema validation, retry queues and dead-lettering.</li>
+          </ul>
+          <details class="session-notes">
+            <summary>Open session notes</summary>
+            <div>
+              <p>Built the Django pipeline from MQTT JSON vitals to FHIR R4 Observations and HL7 v2 ORU R01 messages, with blockchain-backed audit exploration, bias and risk checks, load testing and first-author publication in MDPI Applied Sciences.</p>
+              <p class="stack-line">Django / PostgreSQL / MongoDB / MQTT / FHIR R4 / HL7 v2 / Docker / CatBoost / Locust</p>
+            </div>
+          </details>
+          <div class="case-actions">
+            <a href="https://doi.org/10.3390/app152312623" target="_blank" rel="noopener">Read MDPI paper</a>
+            <a href="https://doi.org/10.1109/ccece64018.2025.11364355" target="_blank" rel="noopener">Read IEEE paper</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case case-reverse" data-reveal>
+        <div class="case-visual">
+          <figure class="work-print schematic-print print-tilt">
+            <svg class="lidar-diagram" viewBox="0 0 680 460" role="img" aria-labelledby="wellcare-svg-title wellcare-svg-desc">
+              <title id="wellcare-svg-title">WellCare sensing diagram</title>
+              <desc id="wellcare-svg-desc">A radial lidar scan detecting motion around a wheelchair user.</desc>
+              <g class="scan-rings">
+                <circle cx="340" cy="238" r="58"/>
+                <circle cx="340" cy="238" r="112"/>
+                <circle cx="340" cy="238" r="166"/>
+                <circle cx="340" cy="238" r="214"/>
+              </g>
+              <path class="sweep" d="M340 238 L340 24 A214 214 0 0 1 446 55 Z"/>
+              <g class="scan-lines">
+                <path d="M340 24 V452 M126 238 H554 M188 86 L492 390 M492 86 L188 390"/>
+              </g>
+              <g class="wheelchair" transform="translate(292 188)">
+                <circle cx="42" cy="82" r="34"/>
+                <circle cx="42" cy="82" r="12"/>
+                <circle cx="94" cy="92" r="13"/>
+                <path d="M55 48 L78 48 L92 88 M55 48 L48 78 M76 48 L68 20 L48 18 M68 20 L88 22"/>
+                <circle cx="45" cy="7" r="11"/>
+              </g>
+              <g class="signal-points">
+                <circle cx="226" cy="130" r="5"/><circle cx="470" cy="148" r="4"/><circle cx="496" cy="298" r="5"/><circle cx="224" cy="334" r="4"/><circle cx="382" cy="92" r="3"/>
+              </g>
+              <g class="readouts">
+                <text x="42" y="52">ROS2</text>
+                <text x="190" y="52">LiDAR fall detection</text>
+                <text x="456" y="52">cloud analytics</text>
+              </g>
+            </svg>
+            <figcaption>ASSISTIVE IOT / MULTIMODAL MONITORING</figcaption>
+          </figure>
+        </div>
+        <div class="case-copy">
+                    <h3>WellCare</h3>
+          <p class="case-meta">ASSISTIVE TECHNOLOGY / RESEARCH TEAM / 2025</p>
+          <p class="case-deck">A multimodal IoT system for wheelchair accessibility and patient monitoring, shaped with input from the disability community.</p>
+          <ul class="evidence-list">
+            <li><strong>Wolves Den 2025 first place and audience award</strong>, totaling $12,500.</li>
+            <li><strong>AHTBE 2025 Best Paper Award</strong> for the multimodal assistive monitoring paper.</li>
+            <li><strong>ROS2 and LiDAR</strong> used for patient fall detection, with patent pending in Canada.</li>
+          </ul>
+          <details class="session-notes">
+            <summary>Open session notes</summary>
+            <div>
+              <p>The project moved from the Simon Cox Design Challenge into a prototype and research paper, with accessibility advocates shaping the design. The work validated a mission centered on independence, inclusion and real-world impact.</p>
+              <p class="stack-line">ROS2 / LiDAR / IoT sensors / cloud analytics / patient monitoring / accessibility research</p>
+            </div>
+          </details>
+          <div class="case-actions">
+            <a href="https://2025.ahtbe.ca/" target="_blank" rel="noopener">AHTBE 2025</a>
+            <a href="https://www.mamatjanlab.com/team-members/" target="_blank" rel="noopener">Lab evidence</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case case-openwhoop" data-reveal>
+        <div class="case-visual">
+          <figure class="work-print print-tilt openwhoop-print">
+            <img src="assets/optimized/openwhoop-icon.webp" alt="openWhoop application icon" width="512" height="512" loading="lazy">
+            <div class="metric-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <figcaption>LOCAL-FIRST BIOMETRICS / WEB BLUETOOTH</figcaption>
+          </figure>
+        </div>
+        <div class="case-copy">
+                    <h3>openWhoop</h3>
+          <p class="case-meta">OPEN SOURCE / LOCAL-FIRST SYSTEMS / MAINTAINER</p>
+          <p class="case-deck">A browser-based BLE client that reads WHOOP sensor data locally, computes recovery, sleep and strain metrics, and keeps cloud sync optional and encrypted.</p>
+          <ul class="evidence-list">
+            <li><strong>Fully local decode path</strong> for heart rate, RR intervals, SpO2, temperature, motion and battery data.</li>
+            <li><strong>End-to-end encrypted backup</strong> using PBKDF2-SHA-256 and AES-GCM-256.</li>
+            <li><strong>Reverse-engineering depth</strong> across BLE protocols, historical backfill, raw packet capture and metric reconstruction.</li>
+          </ul>
+          <details class="session-notes">
+            <summary>Open session notes</summary>
+            <div>
+              <p>openWhoop shows a different part of the practice: protocol inspection, local-first architecture, sensor algorithms, browser constraints and privacy-preserving sync. It is maintained under VibeSet Technology Incorporated.</p>
+              <p class="stack-line">Web Bluetooth / IndexedDB / Cloudflare R2 / AES-GCM / HRV algorithms / sleep and strain models</p>
+            </div>
+          </details>
+          <div class="case-actions">
+            <a href="https://github.com/Vibeset-Technology-Incorporated/openWhoop" target="_blank" rel="noopener">Inspect repository</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section expertise-section" id="expertise" aria-labelledby="expertise-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="expertise-title">The expert part is operational.</h2>
+        <p>Shams is most useful where AI stops being a demo and starts touching operations, users, compliance, latency, cost and organizational behavior.</p>
+      </div>
+      <div class="expertise-ledger">
+        <article class="expertise-row" data-reveal>
+          <h3>Agent harnesses and orchestration</h3>
+          <p>Autonomous workflows with tool use, context control, failure classification, recovery paths and human override design.</p>
+          <span>LangChain / LangGraph / structured outputs / n8n</span>
+        </article>
+        <article class="expertise-row" data-reveal>
+          <h3>Retrieval and semantic memory</h3>
+          <p>RAG systems that can explain what was retrieved, why it was used and how output quality regressed or improved.</p>
+          <span>pgvector / embeddings / grounding checks / traceability</span>
+        </article>
+        <article class="expertise-row" data-reveal>
+          <h3>Real-time voice AI</h3>
+          <p>Low-latency speech loops across recognition, reasoning, synthesis, telephony, interruption handling and live user control.</p>
+          <span>SIP / GPT-4o / Speechmatics / Cartesia / Twilio / Telnyx</span>
+        </article>
+        <article class="expertise-row" data-reveal>
+          <h3>Clinical and IoT systems</h3>
+          <p>Sensor ingestion, standards-based transformation, validation queues, auditability and research deployment under real constraints.</p>
+          <span>MQTT / FHIR R4 / HL7 v2 / ROS2 / LiDAR / edge devices</span>
+        </article>
+        <article class="expertise-row" data-reveal>
+          <h3>Evaluation, release and observability</h3>
+          <p>Eval datasets, regression gates, factuality and relevance measurement, latency, throughput, error rate and cost per run.</p>
+          <span>Prometheus / Grafana / Docker / CI/CD / Locust / error analysis</span>
+        </article>
+        <article class="expertise-row" data-reveal>
+          <h3>AI adoption and translation</h3>
+          <p>Executive-facing strategy, workflow redesign, governance, training and plain-language explanation for teams adopting AI.</p>
+          <span>NRC IRAP advisory / institutional strategy / workshops / radio</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="method-title">Research rigor. Founder tempo.</h2>
+        <p>The process is simple to say and hard to do: make the system observable, measure what matters, then keep it alive after launch.</p>
+      </div>
+      <ol class="process-line">
+        <li data-reveal><span>Compose</span><p>Frame the operational bottleneck, the user, the failure cost and the point where a human must be able to step in.</p></li>
+        <li data-reveal><span>Expose</span><p>Prototype against real data, real integrations and messy edge cases instead of clean demo inputs.</p></li>
+        <li data-reveal><span>Develop</span><p>Measure quality, latency, cost, failure modes, retrieval behavior and user outcome before scaling.</p></li>
+        <li data-reveal><span>Fix</span><p>Add regression gates, permissions, audit trails, dead-letter paths and release discipline.</p></li>
+        <li data-reveal><span>Wash</span><p>Remove complexity that does not earn its place. Fewer moving parts, clearer ownership, better operations.</p></li>
+        <li data-reveal><span>Dry</span><p>Document, train, hand over, monitor and keep a record of what was automated, saved and spent.</p></li>
+      </ol>
+    </section>
+
+    <section class="section proof-section" id="proof" aria-labelledby="proof-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="proof-title">Proof, not posture.</h2>
+        <p>A compressed archive of publications, awards, funding validation and public work.</p>
+      </div>
+
+      <div class="proof-grid">
+        <article class="major-proof" data-reveal>
+          <p class="proof-value">$12,500</p>
+          <h3>Wolves Den 2025</h3>
+          <p>First place and audience award for the AI-powered wheelchair assistant that became WellCare.</p>
+        </article>
+        <article class="major-proof" data-reveal>
+          <p class="proof-value">3</p>
+          <h3>Best paper awards</h3>
+          <p>IEEE CCECE 2025, AHTBE 2025 and CMBES 2023 recognition across digital health and assistive technology research.</p>
+        </article>
+        <article class="major-proof" data-reveal>
+          <p class="proof-value">95</p>
+          <h3>Validation interviews</h3>
+          <p>Customer discovery through Lab2Market for LynxUp, backed by Mitacs and Validate and Launch funding.</p>
+        </article>
+      </div>
+
+      <div class="archive-lists">
+        <section class="publications" aria-labelledby="publications-title" data-reveal>
+          <h3 id="publications-title">Selected publications</h3>
+          <ul>
+            <li><a href="https://doi.org/10.3390/app152312623" target="_blank" rel="noopener">A Novel Modular Framework for Secure and Scalable Remote Health Monitoring: RHMS</a><span>Applied Sciences, MDPI / first author / 2025</span></li>
+            <li><a href="https://doi.org/10.1109/ccece64018.2025.11364355" target="_blank" rel="noopener">Secure and Scalable Digital Health Framework with Blockchain and Software Design Principles</a><span>IEEE CCECE / first author / 2025</span></li>
+            <li><a href="https://doi.org/10.1007/s40846-024-00922-3" target="_blank" rel="noopener">A Smart Recommender System for Stroke Risk Assessment with an Integrated Strokebot</a><span>Journal of Medical and Biological Engineering, Springer / 2024</span></li>
+            <li><span class="title-only">A Multimodal IoT-Driven Assistive Patient Monitoring System for Enhanced Wheelchair Accessibility</span><span>AHTBE / Best Paper Award / 2025</span></li>
+            <li><span class="title-only">An Automated Online Recommender System for Stroke Risk Assessment</span><span>CMBES Proceedings / Best Paper Award / 2023</span></li>
+          </ul>
+        </section>
+
+        <section class="awards" aria-labelledby="awards-title" data-reveal>
+          <h3 id="awards-title">Recognition and transmission</h3>
+          <ul>
+            <li><strong>Kamloops Hackathon</strong><span>first place, 2025 and 2026</span></li>
+            <li><strong>TRU Student Excellence Award</strong><span>2024</span></li>
+            <li><strong>GitLab DevSecOps talk</strong><span>invited speaker, 2024</span></li>
+            <li><strong>TRU guest lectures</strong><span>ENGR 1200 and ENGR 2400, 2024 to 2025</span></li>
+            <li><strong>Talking Tech with Shams</strong><span>host and producer, CFBX 92.5, 2024 to 2025</span></li>
+            <li><strong>CanCode instructor</strong><span>AI, robotics and digital skills across SD73</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="timeline-title">Built across lab, market and community.</h2>
+      </div>
+      <div class="timeline-ledger">
+        <article data-reveal><time>2025 to now</time><h3>Managing Director, VibeSet Technologies</h3><p>Leads AI strategy, workflow automation, solution architecture and technical delivery across client and product work.</p></article>
+        <article data-reveal><time>2025 to now</time><h3>Founder, product and applied AI lead, LynxUp</h3><p>Builds the agent harness, Brand Brain, evaluation practice and production operating system behind the marketing platform.</p></article>
+        <article data-reveal><time>2025 to 2026</time><h3>Co-founder and technical director, DealJin</h3><p>Designed real-time negotiation infrastructure and shipped a public voice AI product.</p></article>
+        <article data-reveal><time>2022 to 2025</time><h3>Research associate and lab manager, TRU</h3><p>Built digital health systems, mentored researchers, ran lab operations and published first-author work.</p></article>
+        <article data-reveal><time>2024 to 2025</time><h3>Co-founder and managing director, Grow Quickly</h3><p>Led client relationships, research and development, operations and applied AI implementation for growth-stage businesses.</p></article>
+        <article data-reveal><time>2021 to 2022</time><h3>Software developer, TRU</h3><p>Built internal Django platforms, including accreditation workflows that reduced reporting turnaround from days to hours.</p></article>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <figure class="about-print print-tilt" data-reveal>
+        <img src="assets/optimized/shams-rooftop.webp" alt="Shams Khan standing on a rooftop with the Dubai skyline behind him" width="1000" height="1243" loading="lazy">
+        <figcaption>DUBAI FIELD PRINT / BEFORE THE KAMLOOPS LAB YEARS</figcaption>
+      </figure>
+      <div class="about-copy" data-reveal>
+        <h2 id="about-title">The useful kind of AI person.</h2>
+        <p>I work where models meet operations. Sometimes that means building the harness, retrieval layer, eval gate or voice loop myself. Sometimes it means telling a leadership team what not to automate yet. The point is not to sound futuristic. The point is to make something keep working when real people depend on it.</p>
+        <p>My range is deliberately hands-on: founder execution at VibeSet, product engineering at LynxUp and DealJin, first-author digital health research, lab operations, teaching, radio and institutional AI adoption. That mix lets me move between architecture, implementation, evidence and stakeholder translation without losing the thread.</p>
+        <ul class="about-facts">
+          <li>Bachelor of Computing Science, Thompson Rivers University, graduated with distinction</li>
+          <li>GPA 3.7, Dean's List multiple semesters, Student Excellence Award 2024</li>
+          <li>AWS Certified Solutions Architect Associate, Google Project Management Certificate, PMP in progress</li>
+          <li>Based in Kamloops, British Columbia, working across Canada and remotely</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section drawer-section" aria-labelledby="drawer-title">
+      <div class="section-heading" data-reveal>
+        <h2 id="drawer-title">More prints in the drawer.</h2>
+        <p>Smaller systems and community builds that fill in the range.</p>
+      </div>
+      <div class="drawer-strip">
+        <div class="drawer-item" data-reveal><strong>TRU AI Advisor</strong><span>University-branded RAG chatbot with source grounding and admin controls. Private implementation.</span></div>
+        <a href="https://github.com/shamscasm/MentalHealth_ScreeningTool" target="_blank" rel="noopener" data-reveal><strong>Mental Health Screening Tool</strong><span>Django screening workflow with privacy-aware collection and export.</span></a>
+        <div class="drawer-item" data-reveal><strong>Accreditation Tool</strong><span>Internal reporting workflow for TRU software engineering administration. Private deployment.</span></div>
+        <a href="https://github.com/shamscasm/MSA" target="_blank" rel="noopener" data-reveal><strong>TRU MSA platform</strong><span>Community application with dynamic prayer and iqamah time generation.</span></a>
+        <div class="drawer-item" data-reveal><strong>Stroke recommender</strong><span>Clinical risk assessment interface connected to published research. Private implementation.</span></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-print" data-reveal>
+        <h2 id="contact-title">Have a system that needs to survive reality?</h2>
+        <p>Bring me the operational bottleneck, the research question, the AI workflow or the product that has to become real. I am selective, hands-on and happiest where the work has consequences.</p>
+        <a class="contact-email" href="mailto:shamskhanjla@gmail.com">shamskhanjla@gmail.com</a>
+        <div class="contact-links">
+          <a href="assets/shams-khan-resume.pdf" download>Download resume</a>
+          <a href="https://www.linkedin.com/in/shamscasm/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/shamscasm" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=NQxQfMgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Designed and built as a static evidence room. Deployed on GitHub Pages at shamscasm.com.</p>
+    <a href="#top">Back to the first exposure</a>
+  </footer>
+</body>
 </html>
