@@ -58,7 +58,12 @@ Name: Shams Khan. Public handle: shamscasm. Location: Kamloops, British Columbia
 ## Evidence on Hand
 
 - Current tailored resume PDF supplied by the user at `/Users/shams/Downloads/shams-khan-resume-dawson-ai-solutions-developer-tailored-2026-11-11.pdf`
+- Master CV supplied by the user at `/Users/shams/Downloads/shams-khan-master-cv-2026-12-03.pdf`
 - Existing portraits: `shams pic.jpg` and `shams_pic_1.jpeg`
 - Live product sites: `https://lynxup.ai`, `https://dealjin.com`, `https://vibeset.ca`
 - Public repositories under `github.com/shamscasm` and `github.com/Vibeset-Technology-Incorporated`
 - DOI evidence: `10.3390/app152312623`, `10.1109/ccece64018.2025.11364355`, `10.1007/s40846-024-00922-3`
+
+## Current Proof Updates
+
+The December 2026 master CV adds two current business-impact proof points that should stay prominent: Jade, a real-time AI voice receptionist live at Columbia Property Management and handling 1,000+ calls per month, and Urent, a live rental platform for British Columbia at urent-bc.vercel.app. Jade evidence includes missed and after-hours call coverage, emergency triage, rental-lead routing, post-call summaries and a 71-second active flood escalation. Urent evidence includes moderated listings, approved lister accounts, privacy-aware contact flow, search, accounts and messaging.
