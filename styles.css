@@ -454,10 +454,42 @@ h1 span:nth-child(3) {
 .portrait-main-card {
   display: grid;
   grid-template-rows: 1fr auto;
-  padding: 0.45rem;
+  padding: 0.62rem 0.62rem 0.78rem;
   color: var(--wet-black);
-  background: var(--enamel);
-  border-color: rgba(8, 5, 3, 0.62);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.42), transparent 22%),
+    var(--enamel);
+  border-color: rgba(8, 5, 3, 0.68);
+  box-shadow: 15px 24px 60px rgba(0, 0, 0, 0.58);
+}
+
+.portrait-main-card::before,
+.operator-credential::before,
+.award-print-card::before {
+  content: "";
+  position: absolute;
+  top: -0.28rem;
+  left: 50%;
+  z-index: 5;
+  width: 5.4rem;
+  height: 1.15rem;
+  background: rgba(255, 231, 166, 0.72);
+  border: 1px solid rgba(255, 247, 220, 0.35);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  opacity: 0.88;
+  transform: translateX(-50%) rotate(-2.5deg);
+}
+
+.portrait-main-card::after,
+.award-print-card::after {
+  content: "";
+  position: absolute;
+  inset: 0.62rem 0.62rem 3.1rem;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 174, 0, 0.14), transparent 34%),
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.18), transparent 22%);
+  mix-blend-mode: soft-light;
 }
 
 .portrait-main-card img {
@@ -467,14 +499,36 @@ h1 span:nth-child(3) {
   object-fit: cover;
   object-position: center 22%;
   background: #171713;
-  filter: grayscale(0.08) sepia(0.04) contrast(1.12) brightness(0.94);
+  filter: sepia(0.16) saturate(0.82) contrast(1.16) brightness(0.9);
+}
+
+.portrait-main-card .impact-caption {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.58rem;
+  padding: 0.5rem 0.1rem 0;
+  border-top: 1px solid rgba(8, 5, 3, 0.18);
 }
 
 .impact-card-architecture.operator-credential {
-  --tz: 150px;
+  --tz: 142px;
   z-index: 6;
   width: 43%;
-  padding: 0.9rem;
+  padding: 0.95rem;
+  color: var(--wet-black);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.48), transparent 42%),
+    var(--enamel);
+  border-color: rgba(8, 5, 3, 0.56);
+  box-shadow: 12px 18px 46px rgba(0, 0, 0, 0.5);
+}
+
+.operator-credential .architecture-top {
+  color: #8c5a16;
+}
+
+.operator-credential .architecture-top strong {
+  color: var(--wet-black);
 }
 
 .credential-list {
@@ -487,12 +541,12 @@ h1 span:nth-child(3) {
 .credential-big {
   margin-top: 0.85rem;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 174, 0, 0.28);
+  border-top: 1px solid rgba(59, 33, 9, 0.25);
 }
 
 .credential-big strong {
   display: block;
-  color: var(--amber);
+  color: #9a5d00;
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3.5rem);
   font-weight: 400;
@@ -503,7 +557,7 @@ h1 span:nth-child(3) {
   display: block;
   max-width: 19ch;
   margin-top: 0.34rem;
-  color: var(--paper);
+  color: #4c3518;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
@@ -514,13 +568,85 @@ h1 span:nth-child(3) {
 
 .credential-list span {
   padding: 0.38rem 0.46rem;
-  color: var(--enamel);
-  border: 1px solid rgba(255, 174, 0, 0.34);
-  background: rgba(255, 174, 0, 0.08);
+  color: #3b2109;
+  border: 1px solid rgba(59, 33, 9, 0.34);
+  background: rgba(255, 174, 0, 0.12);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
+}
+
+.award-print-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0.48rem 0.48rem 0.58rem;
+  color: var(--wet-black);
+  background: var(--enamel);
+  border-color: rgba(8, 5, 3, 0.62);
+}
+
+.award-print-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  filter: sepia(0.2) saturate(0.78) contrast(1.12) brightness(0.88);
+}
+
+.award-print-card .print-label {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding-top: 0.42rem;
+  color: #4c3518;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.negative-strip {
+  position: absolute;
+  left: -2%;
+  bottom: 7%;
+  z-index: 1;
+  display: grid;
+  gap: 0.46rem;
+  width: 58px;
+  padding: 0.55rem 0.42rem;
+  background: rgba(8, 5, 3, 0.82);
+  border: 1px solid rgba(255, 174, 0, 0.32);
+  box-shadow: 10px 18px 40px rgba(0, 0, 0, 0.42);
+  transform: translateZ(52px) rotate(-4deg);
+}
+
+.negative-strip::before,
+.negative-strip::after {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 4px;
+  background-image: radial-gradient(circle, rgba(255, 174, 0, 0.5) 0 1.6px, transparent 1.9px);
+  background-size: 4px 12px;
+}
+
+.negative-strip::before { left: 0.18rem; }
+.negative-strip::after { right: 0.18rem; }
+
+.negative-strip span {
+  display: block;
+  height: 38px;
+  border: 1px solid rgba(255, 174, 0, 0.28);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 174, 0, 0.16), transparent 52%),
+    rgba(255, 174, 0, 0.045);
 }
 
 /* Flagship bridge directly under the hero */
@@ -3491,7 +3617,8 @@ h1 span:nth-child(3) {
   }
 
   .orbit-ring,
-  .impact-chip {
+  .impact-chip,
+  .negative-strip {
     display: none;
   }
 
