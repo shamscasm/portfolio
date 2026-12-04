@@ -66,43 +66,57 @@
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!shell || !stage || reducedMotion || !finePointer) return;
 
-    const baseX = 5;
-    const baseY = -9;
+    const baseX = 7;
+    const baseY = -13;
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
     let frame = null;
+    let inView = true;
+    let lastPointerAt = -10000;
 
-    const render = () => {
-      currentX += (targetX - currentX) * 0.16;
-      currentY += (targetY - currentY) * 0.16;
+    const render = (now) => {
+      const idleBlend = clamp((now - lastPointerAt - 1600) / 1400, 0, 1);
+      const idleX = Math.sin(now / 3600) * 1.35 * idleBlend;
+      const idleY = Math.cos(now / 4300) * 2.1 * idleBlend;
+      const desiredX = targetX + idleX;
+      const desiredY = targetY + idleY;
+      currentX += (desiredX - currentX) * 0.11;
+      currentY += (desiredY - currentY) * 0.11;
       stage.style.transform = `rotateX(${(baseX + currentX).toFixed(2)}deg) rotateY(${(baseY + currentY).toFixed(2)}deg)`;
-      if (Math.abs(targetX - currentX) > 0.02 || Math.abs(targetY - currentY) > 0.02) {
-        frame = requestAnimationFrame(render);
-      } else {
-        frame = null;
-      }
+      frame = inView ? requestAnimationFrame(render) : null;
     };
 
-    const queue = () => {
-      if (!frame) frame = requestAnimationFrame(render);
+    const start = () => {
+      if (!frame && inView) frame = requestAnimationFrame(render);
     };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        if (inView) start();
+      }, { threshold: 0 });
+      observer.observe(shell);
+    }
 
     shell.addEventListener('pointermove', (event) => {
       const rect = shell.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
+      lastPointerAt = performance.now();
       targetX = clamp(-y * 11, -8, 8);
       targetY = clamp(x * 13, -11, 11);
-      queue();
+      start();
     });
 
     shell.addEventListener('pointerleave', () => {
       targetX = 0;
       targetY = 0;
-      queue();
+      start();
     });
+
+    start();
   }
 
   function initTactilePrints() {
