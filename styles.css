@@ -820,7 +820,7 @@ h1 span:nth-child(3) {
 
   .automation-loop {
     grid-template-columns: 1fr;
-    transform: none;
+    transform: none !important;
   }
 
   .automation-loop::before,
@@ -2063,20 +2063,66 @@ h1 span:nth-child(3) {
 
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(10px);
+  translate: 0 10px;
   filter: blur(2px);
 }
 
 .js [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
   filter: blur(0) contrast(1);
   transition:
     opacity 430ms var(--ease-out) var(--delay, 0ms),
-    transform 430ms var(--ease-out) var(--delay, 0ms),
+    translate 430ms var(--ease-out) var(--delay, 0ms),
     filter 430ms var(--ease-out) var(--delay, 0ms);
 }
 
+
+
+
+.js .hero-instrument[data-reveal] {
+  opacity: 1;
+  translate: none;
+  filter: none;
+}
+
+.js .hero-instrument .impact-card {
+  translate: 0 0 0;
+  transition:
+    opacity 520ms var(--ease-out) var(--card-delay, 0ms),
+    translate var(--card-duration, 620ms) var(--ease-out) var(--card-delay, 0ms),
+    filter 620ms var(--ease-out) var(--card-delay, 0ms),
+    transform 300ms var(--ease-out),
+    border-color 180ms ease,
+    box-shadow 240ms ease;
+}
+
+.js .hero-instrument:not(.is-visible) .impact-card {
+  opacity: 0;
+  translate: var(--enter-x, 0) var(--enter-y, 42px) var(--enter-z, -120px);
+  filter: blur(4px) brightness(0.72);
+}
+
+.js .hero-instrument .portrait-main-card {
+  --card-delay: 60ms;
+  --card-duration: 620ms;
+  --enter-y: 48px;
+  --enter-z: -150px;
+}
+.js .hero-instrument .operator-credential {
+  --card-delay: 150ms;
+  --card-duration: 570ms;
+  --enter-x: -18px;
+  --enter-y: 34px;
+  --enter-z: -96px;
+}
+.js .hero-instrument .award-print-card {
+  --card-delay: 270ms;
+  --card-duration: 530ms;
+  --enter-x: 20px;
+  --enter-y: 28px;
+  --enter-z: -72px;
+}
 
 /* Interactive evidence instrument */
 .hero-instrument {
@@ -2372,9 +2418,9 @@ h1 span:nth-child(3) {
   position: absolute;
   z-index: 6;
   padding: 0.52rem 0.66rem;
-  color: var(--wet-black);
-  background: var(--amber);
-  border: 1px solid var(--enamel);
+  color: var(--amber);
+  background: rgba(8, 5, 3, 0.88);
+  border: 1px solid rgba(255, 174, 0, 0.54);
   box-shadow: 8px 12px 30px rgba(0, 0, 0, 0.4);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -2385,8 +2431,8 @@ h1 span:nth-child(3) {
 }
 
 .chip-flood {
-  right: 0;
-  top: -8%;
+  left: -1%;
+  bottom: 14%;
   animation: chip-float-a 4800ms ease-in-out infinite alternate;
 }
 
@@ -3272,7 +3318,7 @@ h1 span:nth-child(3) {
   border: 1px solid rgba(8, 5, 3, 0.5);
   box-shadow: 7px 12px 26px rgba(0, 0, 0, 0.46);
   text-decoration: none;
-  transform: rotate(var(--pin-tilt, 0deg)) translateY(0);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(var(--pin-tilt, 0deg)) translateY(var(--pin-lift, 0));
   transition: transform 220ms var(--ease-out), box-shadow 220ms ease;
   will-change: transform;
 }
@@ -3285,9 +3331,10 @@ h1 span:nth-child(3) {
 
 .paper-pin:hover,
 .paper-pin:focus-visible {
+  --pin-tilt: 0deg;
+  --pin-lift: -8px;
   z-index: 4;
   box-shadow: 12px 20px 42px rgba(0, 0, 0, 0.58);
-  transform: rotate(0deg) translateY(-8px);
 }
 
 .pin-head {
@@ -4112,9 +4159,10 @@ h1 span:nth-child(3) {
     transition-duration: 0.001ms !important;
   }
 
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js .hero-instrument .impact-card {
     opacity: 1;
-    transform: none;
+    translate: none;
     filter: none;
   }
 }

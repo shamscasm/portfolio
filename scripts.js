@@ -273,6 +273,115 @@
   }
 
 
+
+  function initAutomationPlane() {
+    const plane = document.querySelector('[data-plane-tilt]');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const wideEnough = window.matchMedia('(min-width: 881px)').matches;
+    if (!plane || reducedMotion || !finePointer || !wideEnough) return;
+
+    const baseX = 9;
+    const baseY = -9;
+    let targetX = baseX;
+    let targetY = baseY;
+    let currentX = baseX;
+    let currentY = baseY;
+    let frame = null;
+
+    const render = () => {
+      currentX += (targetX - currentX) * 0.16;
+      currentY += (targetY - currentY) * 0.16;
+      plane.style.transform = `rotateX(${currentX.toFixed(2)}deg) rotateY(${currentY.toFixed(2)}deg)`;
+      if (Math.abs(targetX - currentX) > 0.02 || Math.abs(targetY - currentY) > 0.02) {
+        frame = requestAnimationFrame(render);
+      } else {
+        frame = null;
+      }
+    };
+
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+
+    plane.addEventListener('pointermove', (event) => {
+      const rect = plane.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      targetX = baseX + clamp(-y * 5, -3.5, 3.5);
+      targetY = baseY + clamp(x * 6, -4.5, 4.5);
+      queue();
+    });
+
+    plane.addEventListener('pointerleave', () => {
+      targetX = baseX;
+      targetY = baseY;
+      queue();
+    });
+  }
+
+  function initNerdStats() {
+    if (reducedMotion || !Element.prototype.animate) return;
+    const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+    document.querySelectorAll('.nerd-stats').forEach((details) => {
+      const summary = details.querySelector('summary');
+      const content = details.querySelector('div');
+      if (!summary || !content) return;
+
+      summary.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (details.dataset.animating === 'true') return;
+        details.dataset.animating = 'true';
+        details.style.overflow = 'hidden';
+
+        if (details.open) {
+          const startHeight = details.offsetHeight;
+          const endHeight = summary.offsetHeight;
+          content.animate([
+            { opacity: 1, transform: 'translateY(0)' },
+            { opacity: 0, transform: 'translateY(-4px)' },
+          ], { duration: 150, easing: ease });
+          const animation = details.animate([
+            { height: `${startHeight}px` },
+            { height: `${endHeight}px` },
+          ], { duration: 220, easing: ease });
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            details.open = false;
+            details.style.removeProperty('overflow');
+            delete details.dataset.animating;
+          };
+          animation.onfinish = finish;
+          window.setTimeout(finish, 260);
+          return;
+        }
+
+        const startHeight = details.offsetHeight;
+        details.open = true;
+        const endHeight = details.offsetHeight;
+        const animation = details.animate([
+          { height: `${startHeight}px` },
+          { height: `${endHeight}px` },
+        ], { duration: 240, easing: ease });
+        content.animate([
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ], { duration: 200, delay: 40, easing: ease, fill: 'backwards' });
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          details.style.removeProperty('overflow');
+          delete details.dataset.animating;
+        };
+        animation.onfinish = finish;
+        window.setTimeout(finish, 280);
+      });
+    });
+  }
+
   function initHeroLight() {
     const hero = document.querySelector('.hero');
     const light = document.querySelector('.hero-light');
@@ -340,6 +449,8 @@
   initMetricCount();
   initHeroLight();
   initProofTicker();
+  initAutomationPlane();
+  initNerdStats();
   initOpsConsole();
   initExplodedPrints();
   initEvidenceInstrument();
