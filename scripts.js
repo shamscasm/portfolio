@@ -167,6 +167,125 @@
     });
   }
 
+
+  function initOpsConsole() {
+    const consoleEl = document.querySelector('[data-ops-console]');
+    if (!consoleEl) return;
+
+    const stages = {
+      brand: {
+        kicker: 'Memory before generation',
+        title: 'Brand Brain',
+        text: 'The system extracts voice, visual identity, products, audience facts and exclusions from the customer URL, then stores them as reusable brand memory.',
+        metrics: ['pgvector memory', 'grounding checks', 'traceable context'],
+      },
+      generate: {
+        kicker: 'Controlled creation',
+        title: 'Generate',
+        text: 'Briefs become social posts, carousels, ads, blogs, video scripts and outreach variants, grounded against Brand Brain instead of freestyle prompts.',
+        metrics: ['multi-model generation', 'brief-to-batch flow', 'brand drift control'],
+      },
+      approve: {
+        kicker: 'Human control surface',
+        title: 'Approve',
+        text: 'Humans review and edit batches before anything publishes, while quality gates catch weak hooks, drift, factual errors and off-brand output.',
+        metrics: ['review workflow', 'quality gates', 'edit-before-publish'],
+      },
+      publish: {
+        kicker: 'Distribution engine',
+        title: 'Publish',
+        text: 'Campaigns schedule across 5+ social channels, email and WhatsApp outreach, with DMs, comments and lead capture moving through one operating surface.',
+        metrics: ['5+ social channels', 'email and WhatsApp', 'lead capture'],
+      },
+      learn: {
+        kicker: 'Compounding feedback',
+        title: 'Learn',
+        text: 'Performance and engagement feed back into the next batch, with failure classes, regression rubrics, latency and cost monitored like production infrastructure.',
+        metrics: ['regression rubrics', 'failure classes', 'cost and latency'],
+      },
+    };
+
+    const buttons = [...consoleEl.querySelectorAll('[data-stage]')];
+    const panel = consoleEl.querySelector('.ops-panel');
+    const kicker = consoleEl.querySelector('[data-ops-kicker]');
+    const title = consoleEl.querySelector('[data-ops-title]');
+    const text = consoleEl.querySelector('[data-ops-text]');
+    const metrics = consoleEl.querySelector('[data-ops-metrics]');
+
+    const render = (key, focus = false) => {
+      const stage = stages[key];
+      if (!stage) return;
+      buttons.forEach((button) => {
+        const active = button.dataset.stage === key;
+        button.setAttribute('aria-selected', String(active));
+        button.tabIndex = active ? 0 : -1;
+        if (active) {
+          panel.setAttribute('aria-labelledby', button.id);
+          if (focus) button.focus();
+        }
+      });
+      kicker.textContent = stage.kicker;
+      title.textContent = stage.title;
+      text.textContent = stage.text;
+      metrics.replaceChildren(...stage.metrics.map((metric) => {
+        const item = document.createElement('span');
+        item.textContent = metric;
+        return item;
+      }));
+      if (!reducedMotion && panel.animate) {
+        panel.animate([
+          { opacity: 0.68, transform: 'translateY(5px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ], { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      }
+    };
+
+    buttons.forEach((button, index) => {
+      button.tabIndex = button.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      button.addEventListener('click', () => render(button.dataset.stage));
+      button.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % buttons.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + buttons.length) % buttons.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = buttons.length - 1;
+        render(buttons[nextIndex].dataset.stage, true);
+      });
+    });
+  }
+
+
+  function initHeroLight() {
+    const hero = document.querySelector('.hero');
+    const light = document.querySelector('.hero-light');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!hero || !light || reducedMotion || !finePointer) return;
+
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      light.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      light.classList.add('is-visible');
+    });
+
+    hero.addEventListener('pointerleave', () => {
+      light.classList.remove('is-visible');
+    });
+  }
+
+  function initProofTicker() {
+    const track = document.querySelector('.strip-track');
+    if (!track || reducedMotion) return;
+    track.innerHTML += track.innerHTML;
+    track.classList.add('is-marquee');
+  }
+
+  initHeroLight();
+  initProofTicker();
+  initOpsConsole();
   initExplodedPrints();
   initEvidenceInstrument();
   initTactilePrints();
