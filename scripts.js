@@ -66,6 +66,8 @@
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!shell || !stage || reducedMotion || !finePointer) return;
 
+    const baseX = 5;
+    const baseY = -9;
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
@@ -75,7 +77,7 @@
     const render = () => {
       currentX += (targetX - currentX) * 0.16;
       currentY += (targetY - currentY) * 0.16;
-      stage.style.transform = `rotateX(${currentX.toFixed(2)}deg) rotateY(${currentY.toFixed(2)}deg)`;
+      stage.style.transform = `rotateX(${(baseX + currentX).toFixed(2)}deg) rotateY(${(baseY + currentY).toFixed(2)}deg)`;
       if (Math.abs(targetX - currentX) > 0.02 || Math.abs(targetY - currentY) > 0.02) {
         frame = requestAnimationFrame(render);
       } else {
@@ -91,8 +93,8 @@
       const rect = shell.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
-      targetX = clamp(-y * 8, -6, 6);
-      targetY = clamp(x * 10, -8, 8);
+      targetX = clamp(-y * 11, -8, 8);
+      targetY = clamp(x * 13, -11, 11);
       queue();
     });
 
@@ -283,6 +285,45 @@
     track.classList.add('is-marquee');
   }
 
+
+  function initMetricCount() {
+    const metrics = [...document.querySelectorAll('.hero-readout dt[data-count]')];
+    if (!metrics.length || reducedMotion || !('IntersectionObserver' in window)) return;
+
+    const format = (element, value) => {
+      const decimals = Number(element.dataset.decimals || 0);
+      const prefix = element.dataset.prefix || '';
+      const suffix = element.dataset.suffix || '';
+      const rounded = decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString('en-US');
+      return `${prefix}${rounded}${suffix}`;
+    };
+
+    const run = (element) => {
+      const target = Number(element.dataset.count);
+      const duration = 980;
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = clamp((now - start) / duration, 0, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = format(element, target * eased);
+        if (progress < 1) requestAnimationFrame(tick);
+        else element.textContent = format(element, target);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        run(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.55 });
+
+    metrics.forEach((metric) => observer.observe(metric));
+  }
+
+  initMetricCount();
   initHeroLight();
   initProofTicker();
   initOpsConsole();
