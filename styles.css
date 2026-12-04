@@ -305,7 +305,8 @@ main, .site-footer {
   padding: clamp(5.8rem, 8vw, 8rem) clamp(1.2rem, 4vw, 4.8rem) clamp(2rem, 4vw, 4rem);
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(420px, 0.78fr);
-  gap: clamp(2rem, 5vw, 5rem);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 1.2rem;
   align-items: center;
   flex: 1;
 }
@@ -413,6 +414,7 @@ h1 span:nth-child(3) {
 }
 
 .hero-readout {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 920px;
@@ -588,12 +590,12 @@ h1 span:nth-child(3) {
 
 .section {
   position: relative;
-  padding: clamp(3.8rem, 6.5vw, 6.5rem) clamp(1.2rem, 4vw, 4.8rem);
+  padding: clamp(3.1rem, 5.2vw, 5.2rem) clamp(1.2rem, 4vw, 4.8rem);
 }
 
 .section-heading {
   width: min(100%, 1120px);
-  margin: 0 auto clamp(2.4rem, 4.8vw, 4rem);
+  margin: 0 auto clamp(1.9rem, 3.7vw, 3.1rem);
 }
 
 .section-heading h2 {
@@ -622,10 +624,10 @@ h1 span:nth-child(3) {
 .case {
   position: relative;
   width: min(100%, 1360px);
-  margin: 0 auto clamp(3rem, 5vw, 4.5rem);
+  margin: 0 auto clamp(2.3rem, 4vw, 3.5rem);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(330px, 0.76fr);
-  gap: clamp(2rem, 4.6vw, 5rem);
+  gap: clamp(1.7rem, 4vw, 4rem);
   align-items: start;
 }
 
@@ -1290,7 +1292,7 @@ h1 span:nth-child(3) {
 
 .drawer-strip a,
 .drawer-strip .drawer-item {
-  min-height: 230px;
+  min-height: 164px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1328,7 +1330,7 @@ h1 span:nth-child(3) {
 }
 
 .contact-section {
-  padding: clamp(5rem, 8vw, 8rem) clamp(1.2rem, 4vw, 4.8rem) clamp(3rem, 6vw, 6rem);
+  padding: clamp(3.5rem, 6vw, 5.8rem) clamp(1.2rem, 4vw, 4.8rem) clamp(2.6rem, 5vw, 4.8rem);
 }
 
 .contact-print {
@@ -1466,11 +1468,8 @@ h1 span:nth-child(3) {
   inset: 8% 2% 4%;
   z-index: -1;
   opacity: 0.38;
-  background:
-    linear-gradient(rgba(255, 174, 0, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 174, 0, 0.13) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: radial-gradient(circle at 50% 48%, black 0 48%, transparent 76%);
+  background: radial-gradient(ellipse at 50% 54%, rgba(255, 174, 0, 0.18), rgba(255, 174, 0, 0.04) 48%, transparent 72%);
+  mask-image: none;
   transform: rotateX(58deg) translateY(52px);
 }
 
@@ -2060,6 +2059,74 @@ h1 span:nth-child(3) {
 }
 
 
+
+/* Work index: fast scanning without diluting the case-study layout */
+.case-index {
+  width: min(100%, 1360px);
+  margin: -0.6rem auto clamp(2.1rem, 3.5vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 174, 0, 0.32);
+  border-bottom: 1px solid rgba(255, 174, 0, 0.18);
+}
+
+.case-index a {
+  position: relative;
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.85rem 0.75rem;
+  color: var(--silver);
+  border-right: 1px solid rgba(255, 174, 0, 0.16);
+  text-decoration: none;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.case-index a:last-child {
+  border-right: 0;
+}
+
+.case-index a:hover,
+.case-index a:focus-visible {
+  color: var(--enamel);
+  background: rgba(255, 174, 0, 0.08);
+}
+
+.case-index span {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.case-index strong {
+  color: inherit;
+  font-size: 0.94rem;
+  line-height: 1.05;
+}
+
+.case-index small {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Product interfaces should read as designed software, not as degraded archival photos */
+.interface-print img {
+  filter: grayscale(0.12) sepia(0.02) contrast(1.08) brightness(0.98);
+}
+
+.interface-print > img:first-of-type {
+  object-position: left top;
+}
+
+.interface-print:hover img,
+.interface-print:focus-within img {
+  filter: grayscale(0) sepia(0) contrast(1.08) brightness(1.02);
+}
+
 /* LynxUp flagship instrument */
 .impact-card-lynx-main {
   --tx: -50%;
@@ -2204,7 +2271,7 @@ h1 span:nth-child(3) {
   height: min(54vw, 500px) !important;
   min-height: 360px !important;
   object-fit: cover;
-  object-position: center top;
+  object-position: left top;
 }
 
 .lynx-inset {
@@ -2306,16 +2373,14 @@ h1 span:nth-child(3) {
   transform: translateX(5%) scale(0.94);
 }
 
-.exploded-print:hover .assembled-view,
-.exploded-print:focus-within .assembled-view,
-.exploded-print:focus .assembled-view {
+.exploded-print.is-exploded .assembled-view,
+.exploded-print:hover .assembled-view {
   opacity: 0;
   transform: translateX(-6%) scale(0.94);
 }
 
-.exploded-print:hover .exploded-view,
-.exploded-print:focus-within .exploded-view,
-.exploded-print:focus .exploded-view {
+.exploded-print.is-exploded .exploded-view,
+.exploded-print:hover .exploded-view {
   opacity: 1;
   transform: translateX(0) scale(1);
 }
@@ -2329,10 +2394,10 @@ h1 span:nth-child(3) {
   gap: clamp(0.8rem, 1.6vw, 1.25rem);
   padding: clamp(1rem, 2.4vw, 1.8rem);
   background:
-    linear-gradient(90deg, rgba(255, 174, 0, 0.08) 1px, transparent 1px),
-    linear-gradient(rgba(255, 174, 0, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 24% 32%, rgba(255, 174, 0, 0.12) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 68% 64%, rgba(255, 247, 220, 0.07) 0 0.8px, transparent 1.4px),
     linear-gradient(145deg, rgba(255, 174, 0, 0.08), rgba(8, 5, 3, 0.48));
-  background-size: 44px 44px, 44px 44px, auto;
+  background-size: 23px 27px, 31px 35px, auto;
   border: 1px solid rgba(255, 174, 0, 0.36);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.34);
   perspective: 1100px;
@@ -2618,6 +2683,55 @@ h1 span:nth-child(3) {
   100% {
     filter: grayscale(1) sepia(0.18) contrast(1.08) brightness(0.9) blur(0);
     transform: scale(1);
+  }
+}
+
+
+@media (hover: none) {
+  .paper-detail {
+    position: static;
+    margin-top: 0.5rem;
+    padding: 0.55rem 0 0;
+    color: #47351d;
+    background: transparent;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 880px) {
+  .case-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .case-index a:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .case-index a:nth-child(n + 4) {
+    border-top: 1px solid rgba(255, 174, 0, 0.16);
+  }
+}
+
+@media (max-width: 560px) {
+  .case-index {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .case-index::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-index a {
+    min-width: 136px;
+    border-right: 1px solid rgba(255, 174, 0, 0.16);
+  }
+
+  .case-index a:nth-child(n + 4) {
+    border-top: 0;
   }
 }
 
@@ -2982,7 +3096,7 @@ h1 span:nth-child(3) {
   }
 
   .impact-card-dashboard {
-    height: 250px;
+    display: none;
   }
 
   .invention-strip,

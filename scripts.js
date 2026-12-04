@@ -147,6 +147,27 @@
     });
   }
 
+
+  function initExplodedPrints() {
+    document.querySelectorAll('.exploded-print').forEach((item) => {
+      const setState = (expanded) => {
+        item.classList.toggle('is-exploded', expanded);
+        item.setAttribute('aria-pressed', String(expanded));
+      };
+
+      item.addEventListener('click', () => {
+        setState(!item.classList.contains('is-exploded'));
+      });
+
+      item.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        setState(!item.classList.contains('is-exploded'));
+      });
+    });
+  }
+
+  initExplodedPrints();
   initEvidenceInstrument();
   initTactilePrints();
   initReveals();
