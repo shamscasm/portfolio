@@ -469,6 +469,54 @@ h1 span:nth-child(3) {
   transition-duration: 100ms;
 }
 
+.hero-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: -1.1rem 0 2rem;
+}
+
+.hero-quicklinks a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.68rem;
+  color: var(--paper);
+  background: rgba(8, 5, 3, 0.58);
+  border: 1px solid rgba(255, 174, 0, 0.46);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.hero-quicklinks svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: inherit;
+  fill: currentColor;
+}
+
+.hero-quicklinks a:hover {
+  color: var(--wet-black);
+  background: var(--enamel);
+  border-color: var(--enamel);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.28);
+  transform: translateY(-2px);
+}
+
+.hero-quicklinks a:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 100ms;
+}
+
 
 /* Personal hero evidence deck */
 .portrait-main-card {
@@ -3830,7 +3878,7 @@ h1 span:nth-child(3) {
   }
 
   .hero-grid {
-    padding-top: 3.8rem;
+    padding-top: 3.15rem;
     grid-template-columns: 1fr;
   }
 
@@ -4037,6 +4085,30 @@ h1 span:nth-child(3) {
     width: 100%;
     justify-content: center;
     text-align: center;
+  }
+
+  .hero-quicklinks {
+    display: grid;
+    grid-template-columns: repeat(5, 44px);
+    justify-content: start;
+    gap: 0.55rem;
+    margin: -0.65rem 0 1.8rem;
+  }
+
+  .hero-quicklinks a {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .hero-quicklinks svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .hero-quicklinks a span {
+    display: none;
   }
 
   .work-print {
